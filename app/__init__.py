@@ -19,7 +19,7 @@ def create_app():
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     db.init_app(app)
-    from app.models import User
+    from app.models import User, PC, Tariff, GameSession
     from app.routes.auth import auth_bp
     from app.routes.user import user_bp
     

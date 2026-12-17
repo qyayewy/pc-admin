@@ -1,5 +1,12 @@
+# Virtual environment
 .venv/
 .env
+
+# Python cache and IDE files
 __pycache__/
 *.pyc
 .idea/
+
+# Some files
+plan.txt
+UI-Kit.jpg
