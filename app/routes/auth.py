@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify, session, render_template
+from flask import Blueprint, jsonify, redirect, render_template, request, session
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from app import db
@@ -143,7 +143,5 @@ def me():
 @auth_bp.route("/logout", methods=["POST"])
 def logout():
     session.clear()
-    
-    return jsonify({
-        "message": "Вы вышли из аккаунта"
-    }), 200
+
+    return redirect("/login")
