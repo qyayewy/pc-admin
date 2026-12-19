@@ -18,6 +18,12 @@
                     Главная
                 </a>
 
+                {% if user.role == "ADMIN" %}
+                <a href="/admin">
+                    Админ-панель
+                </a>
+                {% endif %}
+
                 <a href="#">
                     Мои сессии
                 </a>
@@ -56,19 +62,20 @@
                         Управление вашей игровой сессией
                     </p>
                 </div>
-                <div class="balance-badge">
+                <div class="balance-badge" id="balance-badge">
                     {{ "%.2f"|format(user.balance) }} ₽
                 </div>
             </header>
 
-            <section class="session-card">
+            <section class="session-card" id="session-card">
+                {% if active_session %}
                 <div class="session-header">
                     <div>
                         <span class="session-label">
                             Текущая сессия
                         </span>
                         <h2>
-                            ПК-12
+                            ПК-{{ active_session.pc.number }}
                         </h2>
                     </div>
                     <div class="status">
@@ -76,8 +83,8 @@
                     </div>
                 </div>
 
-                <div class="timer">
-                    02:47:32
+                <div class="timer" id="session-timer" data-end-at="{{ active_session.planned_end_at.isoformat() }}">
+                    --:--:--
                 </div>
                 <div class="timer-label">
                     Осталось времени
@@ -87,28 +94,44 @@
 
                     <div>
                         <span>Тариф</span>
-                        <strong>3 часа</strong>
+                        <strong>{{ active_session.tariff.name }}</strong>
 
                     </div>
 
                     <div>
                         <span>Стоимость</span>
-                        <strong>550 ₽</strong>
+                        <strong>{{ "%.2f"|format(active_session.total_cost) }} ₽</strong>
                     </div>
 
                 </div>
 
                 <div class="session-actions">
 
-                    <button class="primary-button">
-                        Продлить время
+                    <label class="extend-control">
+                        Продлить на
+                        <select id="extend-tariff">
+                            {% for tariff in tariffs %}
+                            <option value="{{ tariff.id }}">{{ tariff.name }} — {{ "%.2f"|format(tariff.price) }} ₽</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+
+                    <button class="primary-button" id="extend-session" data-session-id="{{ active_session.id }}">
+                        Продлить
                     </button>
 
-                    <button class="secondary-button" id = "end-session">
+                    <button class="secondary-button" id="end-session" data-session-id="{{ active_session.id }}">
                         Завершить сессию
                     </button>
                     
                 </div>
+                {% else %}
+                <div class="empty-session">
+                    <span class="session-label">ТЕКУЩАЯ СЕССИЯ</span>
+                    <h2>Активной сессии нет</h2>
+                    <p>Выберите тариф ниже, чтобы занять свободный компьютер.</p>
+                </div>
+                {% endif %}
             </section>
 
             <section class="content-grid">
@@ -117,7 +140,7 @@
 
                         <h3>Баланс</h3>
 
-                        <button>
+                        <button id="top-up-balance">
                             Пополнить
                         </button>
 
@@ -127,7 +150,7 @@
                         {{ "%.2f"|format(user.balance) }} ₽
                     </div>
 
-                    <p>Доступно для оплаты игровых сессий</p>
+                    <p id="action-message">Доступно для оплаты игровых сессий</p>
                 </div>
 
                 <div class="panel">
@@ -140,20 +163,43 @@
                         </a>
                     </div>
 
-                    <div class="history-row">
-                        <span>ПК-12</span>
-                        <span>3 часа</span>
-                        <strong>550 ₽</strong>
-                    </div>
-
-                    <div class="history-row">
-                        <span>ПК-07</span>
-                        <span>2 часа</span>
-                        <strong>400 ₽</strong>
-                    </div>
+                    {% if history %}
+                        {% for item in history %}
+                        <div class="history-row">
+                            <span>ПК-{{ item.pc.number }}</span>
+                            <span>{{ item.tariff.name }}</span>
+                            <strong>{{ "%.2f"|format(item.total_cost) }} ₽</strong>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>История сессий пока пуста.</p>
+                    {% endif %}
 
                 </div>
 
+            </section>
+
+            <section class="panel tariffs-panel">
+                <div class="panel-header">
+                    <h3>Тарифы</h3>
+                    <span>Списываются с баланса при запуске</span>
+                </div>
+                <div class="tariffs-grid">
+                    {% for tariff in tariffs %}
+                    <article class="tariff-card">
+                        <div>
+                            <h4>{{ tariff.name }}</h4>
+                            <p>{{ tariff.duration_minutes }} минут игры</p>
+                        </div>
+                        <div class="tariff-footer">
+                            <strong>{{ "%.2f"|format(tariff.price) }} ₽</strong>
+                            {% if not active_session %}
+                            <button class="primary-button start-session" data-tariff-id="{{ tariff.id }}">Начать</button>
+                            {% endif %}
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
             </section>
 
         </main>
