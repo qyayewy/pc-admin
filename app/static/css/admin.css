@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, Arial, sans-serif;
+    background: #08070d;
+    color: #ffffff;
+}
+
+.admin-page {
+    width: min(1400px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 36px 0 56px;
+}
+
+.admin-header,
+.card-heading,
+.admin-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.admin-header {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #8c7aff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1 {
+    margin-top: 8px;
+    font-size: 30px;
+}
+
+.admin-header p,
+.card-heading span {
+    margin-top: 8px;
+    color: #777381;
+}
+
+.admin-actions a,
+.admin-actions button {
+    border: 1px solid #332f40;
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: transparent;
+    color: #c2bfca;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.summary-card,
+.admin-card {
+    border: 1px solid #24202f;
+    border-radius: 16px;
+    background: #100e17;
+}
+
+.summary-card {
+    padding: 20px;
+}
+
+.summary-card span {
+    color: #777381;
+}
+
+.summary-card strong {
+    display: block;
+    margin-top: 12px;
+    font-size: 30px;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.admin-card {
+    padding: 22px;
+}
+
+.card-heading {
+    margin-bottom: 18px;
+}
+
+.card-heading h2 {
+    font-size: 18px;
+}
+
+.card-heading span {
+    margin-top: 0;
+    font-size: 13px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #211e2b;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: #777381;
+    font-weight: 600;
+}
+
+td {
+    color: #c2bfca;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-free {
+    background: rgba(80, 220, 140, 0.1);
+    color: #62db96;
+}
+
+.status-occupied,
+.status-maintenance,
+.status-offline {
+    background: rgba(255, 119, 119, 0.1);
+    color: #ff7777;
+}
+
+@media (max-width: 900px) {
+    .admin-grid,
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

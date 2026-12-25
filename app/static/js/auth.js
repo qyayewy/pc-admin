@@ -37,7 +37,11 @@ if (loginForm) {
                 return;
             }
 
-            window.location.href = "/dashboard";
+            if (data.user.role === "ADMIN") {
+                window.location.href = "/admin";
+            } else {
+                window.location.href = "/dashboard";
+            }
 
         } catch (error) {
             errorElement.textContent =
